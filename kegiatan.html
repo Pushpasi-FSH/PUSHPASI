@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kegiatan - PUSHPASI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        :root { --merah-utama: #800000; --kuning-emas: #DAA520; --putih: #ffffff; --teks-gelap: #2d3436; --latar-abu: #f8f9fa; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { font-family: 'Poppins', sans-serif; background-color: var(--latar-abu); color: var(--teks-gelap); line-height: 1.5; display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; width: 100%; }
+        
+        header { background-color: var(--merah-utama); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 8px rgba(0,0,0,0.15); border-bottom: 3px solid var(--kuning-emas); width: 100%; }
+        .navbar { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; position: relative; }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-nav { height: 35px; border-radius: 4px; }
+        .brand-text { color: var(--kuning-emas); font-weight: 700; font-size: 1.1rem; letter-spacing: 0.5px; }
+        
+        /* Animasi berputar untuk menu toggle */
+        .menu-toggle { display: none; font-size: 1.5rem; color: var(--kuning-emas); cursor: pointer; user-select: none; transition: transform 0.3s ease; }
+        .menu-toggle.putar { transform: rotate(90deg); }
+        
+        nav { display: flex; gap: 5px; }
+        nav a { color: var(--putih); text-decoration: none; font-size: 0.85rem; font-weight: 600; padding: 6px 12px; border-radius: 4px; transition: 0.3s; }
+        nav a:hover, nav a.active { background-color: var(--kuning-emas); color: var(--merah-utama); }
+        
+        .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; flex: 1; width: 100%; }
+        
+        footer { background-color: var(--merah-utama); color: var(--putih); border-top: 3px solid var(--kuning-emas); margin-top: auto; width: 100%; padding: 15px 20px; font-size: 0.8rem; }
+        .footer-content { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .footer-info p { margin: 0; color: #eee; }
+        .footer-sosmed { display: flex; gap: 15px; }
+        .sosmed-link { color: var(--kuning-emas); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 6px; transition: 0.3s; }
+        .sosmed-link i { font-size: 1.1rem; }
+        .sosmed-link:hover { color: var(--putih); }
+        
+        /* GAYA KARTU DAN LIST KEGIATAN */
+        .card { background: var(--putih); padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border-top: 4px solid var(--merah-utama); margin-bottom: 25px; }
+        .section-title { color: var(--merah-utama); text-align: center; font-size: 1.5rem; margin-bottom: 25px; position: relative; font-weight: 700; }
+        .section-title::after { content: ''; display: block; width: 50px; height: 3px; background: var(--kuning-emas); margin: 8px auto 0; }
+        
+        .list-kegiatan { display: flex; flex-direction: column; gap: 20px; }
+        .item-kegiatan { background: #fffaf0; padding: 25px; border-radius: 10px; border-left: 6px solid var(--merah-utama); transition: 0.3s; display: flex; flex-direction: column; align-items: flex-start; }
+        .item-kegiatan:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); transform: translateX(5px); }
+        .item-kegiatan h4 { margin: 0 0 8px 0; color: var(--teks-gelap); font-size: 1.1rem; line-height: 1.4; }
+        .item-kegiatan p { font-size: 0.95rem; margin: 0 0 15px 0; color: #555; }
+        .item-kegiatan span.tanggal { display: inline-block; background: var(--merah-utama); color: var(--putih); padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; margin-bottom: 12px; font-weight: 600; letter-spacing: 0.5px; }
+        
+        /* TOMBOL LIHAT DETAIL */
+        .btn-detail { display: inline-block; background: var(--kuning-emas); color: var(--merah-utama); padding: 6px 16px; border-radius: 4px; font-size: 0.85rem; font-weight: 600; text-decoration: none; transition: 0.3s; border: 1px solid var(--kuning-emas); }
+        .btn-detail:hover { background: transparent; color: var(--merah-utama); }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; } 
+            .navbar { padding: 10px 15px; }
+            .logo-nav { height: 30px; }
+            .brand-text { font-size: 1rem; }
+            nav { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background-color: var(--merah-utama); padding: 0; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+            nav.active { display: flex; } 
+            nav a { padding: 12px 15px; border-radius: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); text-align: left; font-size: 0.9rem; }
+            
+            .container { margin: 15px auto; padding: 0 15px; }
+            .card { padding: 20px 15px; border-radius: 6px; }
+            .section-title { font-size: 1.3rem; margin-bottom: 20px; }
+            
+            .item-kegiatan { padding: 20px 15px; }
+            .item-kegiatan h4 { font-size: 1.05rem; }
+            .item-kegiatan p { font-size: 0.9rem; }
+            .btn-detail { width: 100%; text-align: center; margin-top: 5px; }
+            
+            .footer-content { flex-direction: column; text-align: center; justify-content: center; }
+            .footer-sosmed { justify-content: center; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <a href="index.html" class="brand">
+                <img src="https://image2url.com/r2/default/images/1772719309542-8ef30b3f-8f0a-4b69-a629-49ca9e29563c.jpg" alt="Logo PUSHPASI" class="logo-nav">
+                <span class="brand-text">PUSHPASI</span>
+            </a>
+            <div class="menu-toggle" id="mobile-menu">&#9776;</div>
+            <nav id="nav-links">
+                <a href="index.html">Beranda</a>
+                <a href="tentang.html">Tentang Kami</a>
+                <a href="struktural.html">Struktural</a>
+                <a href="kegiatan.html" class="active">Kegiatan</a>
+		<a href="opini.html">Ruang Opini</a>
+                <a href="dokumentasi.html">Dokumentasi</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2 class="section-title">Program & Kegiatan</h2>
+            <p style="text-align: center; color: #666; font-size: 0.95rem; margin-bottom: 30px;">Rekam jejak dan agenda kegiatan yang telah maupun akan dilaksanakan oleh PUSHPASI.</p>
+            
+            <div class="list-kegiatan">
+                <div class="item-kegiatan">
+                    <span class="tanggal">Oktober 2025</span>
+                    <h4>Webinar “Produk Hukum Daerah Instrumen Penyelenggaraan Pemerintahan Daerah”</h4>
+                    <p>Webinar nasional yang membahas penguatan dan optimalisasi produk hukum daerah sebagai instrumen pembangunan hukum di tingkat lokal.</p>
+                    <a href="https://www.kompasiana.com/pushpasifsuinjember4387/68f3a15e34777c50223617c2/pushpasi-fakultas-syariah-uin-khas-jember-gelar-webinar-nasional-bahas-optimalisasi-produk-hukum-daerah?page=1&page_images=1" target="_blank" class="btn-detail">Lihat Detail &rarr;</a>
+                </div>
+
+                <div class="item-kegiatan">
+                    <span class="tanggal">September 2025</span>
+                    <h4>Seminar “22 Tahun Mahkamah Konstitusi: Refleksi, Peran dan Tantangan ke Depan”</h4>
+                    <p>Seminar nasional yang mengkaji refleksi 22 tahun perjalanan Mahkamah Konstitusi serta peran dan tantangannya dalam menjaga konstitusi dan demokrasi di Indonesia.</p>
+                    <a href="https://www.kompasiana.com/pushpasifsuinjember4387/68d139d4ed641522e816c452/pushpasi-gelar-seminar-nasional-refleksi-22-tahun-mahkamah-konstitusi" target="_blank" class="btn-detail">Lihat Detail &rarr;</a>
+                </div>
+
+                <div class="item-kegiatan">
+                    <span class="tanggal">September 2025</span>
+                    <h4>Seminar “KUHP Baru dan Kebebasan Sipil: Menakar Konsistensi Reformasi Hukum Indonesia”</h4>
+                    <p>Seminar nasional yang membahas dinamika KUHP baru serta implikasinya terhadap kebebasan sipil dalam kerangka reformasi hukum di Indonesia.</p>
+                    <a href="https://fsyariah.uinkhas.ac.id/berita/detail/pushpasi-uin-khas-jember-sukses-gelar-seminar-nasional-bahas-kuhp-baru-dan-kebebasan-sipil" target="_blank" class="btn-detail">Lihat Detail &rarr;</a>
+                </div>
+
+                <div class="item-kegiatan">
+                    <span class="tanggal">Agustus 2025</span>
+                    <h4>Webinar “KUHP Baru Dalam Masa Transisi: Harapan Reformasi atau Ancaman Kebebasan Sipil?”</h4>
+                    <p>Diskusi akademik yang membahas dinamika KUHP baru pada masa transisi serta implikasinya terhadap reformasi hukum dan perlindungan kebebasan sipil di Indonesia.</p>
+                    <a href="https://share.google/mOGU8YBBll0199f17" target="_blank" class="btn-detail">Lihat Detail &rarr;</a>
+                </div>
+
+                <div class="item-kegiatan">
+                    <span class="tanggal">Mei 2025</span>
+                    <h4>Webinar “Dinamika Deportasi WNA diIndonesia: Antara Penegakan Hukum dan Isu Kemanusiaan”</h4>
+                    <p>Pelatihan khusus bagi peneliti muda untuk dapat menerbitkan karya ilmiah yang terindeks dan bereputasi nasional.</p>
+                    <a href="LINK_BERITA_DISINI" target="_blank" class="btn-detail">Lihat Detail &rarr;</a>
+                </div>
+
+                <div class="item-kegiatan">
+                    <span class="tanggal">Mei 2025</span>
+                    <h4>Webinar “Menguak Kontroversi PutusanMK 105/PUU-XXII/2024”</h4>
+                    <p>Webinar akademik yang membahas kontroversi Putusan Mahkamah Konstitusi Nomor 105/PUU-XXII/2024 serta implikasinya terhadap penerapan UU ITE dan dinamika penegakan hukum di Indonesia.</p>
+                    <a href="https://fsyariah.uinkhas.ac.id/berita/detail/menguak-kontroversi-putusan-mk-105puu-xxii2024-pushpasi-gelar-webinar-bedah-uu-ite-dan-dinamika-penegakan-hukum" target="_blank" class="btn-detail">Lihat Detail &rarr;</a>
+                </div>
+
+                <div class="item-kegiatan">
+                    <span class="tanggal">Maret 2025</span>
+                    <h4>Webinar “UU TNI Pasca-Pengesahan:Tantangan Implementasi dan Kontrol Demokratis”</h4>
+                    <p>Webinar akademik yang mengupas dan mendalami implikasi serta tantangan implementasi UU TNI pasca pengesahan sebagai bagian dari kajian hukum kontemporer di Indonesia.</p>
+                    <a href="https://fsyariah.uinkhas.ac.id/berita/detail/pushpasi-gelar-webinar-hukum-kaji-dan-kupas-tuntas-uu-tni-pasca-pengesahan" target="_blank" class="btn-detail">Lihat Detail &rarr;</a>
+                </div>
+
+                <div class="item-kegiatan">
+                    <span class="tanggal">Maret 2025</span>
+                    <h4>Webinar “Transformasi Hukum Tata Negara dalam Menjaga Integritas Pejabat Publik”</h4>
+                    <p>Webinar akademik yang mengkaji transformasi hukum tata negara serta dinamika pemberantasan korupsi di Indonesia pascarevisi Undang-Undang KPK.</p>
+                    <a href="https://fsyariah.uinkhas.ac.id/berita/detail/webinar-pushpasi-kupas-tuntas-transformasi-hukum-tata-negara-dan-dinamika-korupsi-pascarevisi-uu-kpk" target="_blank" class="btn-detail">Lihat Detail &rarr;</a>
+                </div>
+
+                <div class="item-kegiatan">
+                    <span class="tanggal">Februari 2025</span>
+                    <h4>Seminar “Revisi Tatib DPR RI: Antara Kepentingan Nasional dan Dinamika Koalisi Pemerintahan”</h4>
+                    <p>Seminar hukum yang mengkaji implikasi revisi tata tertib DPR terhadap sistem ketatanegaraan serta dinamika hubungan lembaga negara di Indonesia.</p>
+                    <a href="https://fsyariah.uinkhas.ac.id/berita/detail/gelar-seminar-hukum-pushpasi-kupas-implikasi-revisi-tatib-dpr-terhadap-sistem-ketatanegaraan" target="_blank" class="btn-detail">Lihat Detail &rarr;</a>
+                </div>
+
+                <div class="item-kegiatan">
+                    <span class="tanggal">Desember 2024</span>
+                    <h4>Webinar “Rekonstruksi Sistem Pemilihan Kepala Daerah: Antara Efisiensi,Demokrasi dan Amanat Konstitusi”</h4>
+                    <p>Webinar akademik yang membahas rekonstruksi sistem pemilihan kepala daerah di Indonesia, menyoroti keseimbangan antara efisiensi, prinsip demokrasi, dan amanat konstitusi.</p>
+                    <a href="https://www.youtube.com/watch?v=ITT2UgP-jQ0" target="_blank" class="btn-detail">Lihat Detail &rarr;</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <p>&copy; 2026 PUSHPASI - Pusat Studi Hukum, Pancasila, dan Konstitusi. UIN KHAS Jember.</p>
+            </div>
+            <div class="footer-sosmed">
+                <a href="mailto:pushpasifsuinjember@gmail.com" class="sosmed-link">
+                    <i class="fa-solid fa-envelope"></i> Email
+                </a>
+                <a href="https://www.instagram.com/pushpasi_/" target="_blank" class="sosmed-link">
+                    <i class="fa-brands fa-instagram"></i> Instagram
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.getElementById('nav-links').classList.toggle('active');
+            this.classList.toggle('putar');
+        });
+    </script>
+</body>
+</html>

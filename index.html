@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta name="google-site-verification" content="EhLaG-Ng6NUai49MTu68LAknG4XfUeinI9P4nfk6TY8" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Beranda - PUSHPASI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        :root { --merah-utama: #800000; --kuning-emas: #DAA520; --putih: #ffffff; --teks-gelap: #2d3436; --latar-abu: #f8f9fa; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { font-family: 'Poppins', sans-serif; background-color: var(--latar-abu); color: var(--teks-gelap); line-height: 1.5; display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; width: 100%; }
+        
+        /* NAVBAR */
+        header { background-color: var(--merah-utama); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 8px rgba(0,0,0,0.15); border-bottom: 3px solid var(--kuning-emas); width: 100%; }
+        .navbar { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; position: relative; }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-nav { height: 35px; border-radius: 4px; }
+        .brand-text { color: var(--kuning-emas); font-weight: 700; font-size: 1.1rem; letter-spacing: 0.5px; }
+        
+        /* Animasi berputar untuk menu toggle ditambahkan di sini */
+        .menu-toggle { display: none; font-size: 1.5rem; color: var(--kuning-emas); cursor: pointer; user-select: none; transition: transform 0.3s ease; }
+        .menu-toggle.putar { transform: rotate(90deg); }
+        
+        nav { display: flex; gap: 5px; }
+        nav a { color: var(--putih); text-decoration: none; font-size: 0.85rem; font-weight: 600; padding: 6px 12px; border-radius: 4px; transition: 0.3s; }
+        nav a:hover, nav a.active { background-color: var(--kuning-emas); color: var(--merah-utama); }
+        
+        .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; flex: 1; width: 100%; display: flex; flex-direction: column; gap: 30px; }
+        
+        /* HERO BERANDA & TOMBOL */
+        .hero { text-align: center; padding: 90px 20px; background: linear-gradient(rgba(128, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url('https://image2url.com/r2/default/images/1772728902126-8766931c-ba3e-4545-aac1-4976e295c23d.jpg'); background-size: cover; background-position: center; color: var(--putih); border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-bottom: 4px solid var(--kuning-emas); }
+        .hero h2 { color: var(--kuning-emas); font-size: 2.2rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); }
+        .hero p { font-size: 1rem; max-width: 650px; margin: 0 auto; font-weight: 300; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); }
+        
+        .hero-buttons { margin-top: 25px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        .btn-utama, .btn-kedua { padding: 10px 25px; border-radius: 25px; font-weight: 600; text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+        .btn-utama { background-color: var(--kuning-emas); color: var(--merah-utama); border: 2px solid var(--kuning-emas); box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        .btn-utama:hover { background-color: transparent; color: var(--kuning-emas); }
+        .btn-kedua { background-color: transparent; color: var(--putih); border: 2px solid var(--putih); }
+        .btn-kedua:hover { background-color: var(--putih); color: var(--merah-utama); }
+
+        /* KOTAK PROFIL SINGKAT (CARD) */
+        .card { background: var(--putih); padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border-top: 4px solid var(--merah-utama); margin-bottom: 20px; }
+        .section-title { color: var(--merah-utama); text-align: center; font-size: 1.5rem; margin-bottom: 20px; position: relative; font-weight: 700; }
+        .section-title::after { content: ''; display: block; width: 50px; height: 3px; background: var(--kuning-emas); margin: 8px auto 0; }
+        .profil-singkat { text-align: center; font-size: 1rem; color: #555; max-width: 800px; margin: 0 auto; line-height: 1.7; }
+
+        /* FOOTER */
+        footer { background-color: var(--merah-utama); color: var(--putih); border-top: 3px solid var(--kuning-emas); margin-top: auto; width: 100%; padding: 15px 20px; font-size: 0.8rem; }
+        .footer-content { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .footer-info p { margin: 0; color: #eee; }
+        .footer-sosmed { display: flex; gap: 15px; }
+        .sosmed-link { color: var(--kuning-emas); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 6px; transition: 0.3s; }
+        .sosmed-link i { font-size: 1.1rem; } /* Penyesuaian ukuran icon */
+        .sosmed-link:hover { color: var(--putih); }
+
+        /* RESPONSIVE HP */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; } 
+            .navbar { padding: 10px 15px; }
+            .logo-nav { height: 30px; }
+            .brand-text { font-size: 1rem; }
+            nav { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background-color: var(--merah-utama); padding: 0; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+            nav.active { display: flex; } 
+            nav a { padding: 12px 15px; border-radius: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); text-align: left; font-size: 0.9rem; }
+            
+            .container { margin: 15px auto; padding: 0 15px; gap: 20px; }
+            .hero { padding: 50px 15px; border-radius: 6px; } 
+            .hero h2 { font-size: 1.5rem; }
+            .hero p { font-size: 0.85rem; }
+            .hero-buttons { flex-direction: column; width: 100%; }
+            .btn-utama, .btn-kedua { width: 100%; text-align: center; }
+            
+            .card { padding: 25px 15px; border-radius: 6px; }
+            .section-title { font-size: 1.3rem; }
+            .profil-singkat { font-size: 0.9rem; text-align: justify; }
+
+            .footer-content { flex-direction: column; text-align: center; justify-content: center; }
+            .footer-sosmed { justify-content: center; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <a href="index.html" class="brand">
+                <img src="https://image2url.com/r2/default/images/1772719309542-8ef30b3f-8f0a-4b69-a629-49ca9e29563c.jpg" alt="Logo PUSHPASI" class="logo-nav">
+                <span class="brand-text">PUSHPASI</span>
+            </a>
+            <div class="menu-toggle" id="mobile-menu">&#9776;</div>
+            <nav id="nav-links">
+                <a href="index.html" class="active">Beranda</a>
+                <a href="tentang.html">Tentang Kami</a>
+                <a href="struktural.html">Struktural</a>
+                <a href="kegiatan.html">Kegiatan</a>
+		<a href="opini.html">Ruang Opini</a>
+                <a href="dokumentasi.html">Dokumentasi</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h2>Selamat Datang di PUSHPASI</h2>
+            <p>Episentrum Intelektual dalam Mengawal Isu-Isu Ketatanegaraan, Demokrasi, dan Penguatan Nilai-Nilai Pancasila di Indonesia.</p>
+            
+            <div class="hero-buttons">
+                <a href="tentang.html" class="btn-utama">Kenali PUSHPASI</a>
+                <a href="kegiatan.html" class="btn-kedua">Kegiatan Kami</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">Sekilas PUSHPASI</h2>
+            <p class="profil-singkat">
+                Pusat Studi Hukum, Pancasila dan Konstitusi (PUSHPASI) adalah lembaga riset strategis yang bernaung di bawah <strong>Fakultas Syariah, Universitas Islam Negeri Kiai Haji Achmad Siddiq (UIN KHAS) Jember</strong>. Kami berdedikasi menjadi wadah kajian dan diskusi akademik yang secara aktif merespons dinamika hukum nasional, mengawal isu-isu ketatanegaraan, dan memperkuat implementasi nilai-nilai luhur Pancasila di tengah masyarakat.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <p>&copy; 2026 PUSHPASI - Pusat Studi Hukum, Pancasila, dan Konstitusi. UIN KHAS Jember.</p>
+            </div>
+            <div class="footer-sosmed">
+                <a href="mailto:pushpasifsuinjember@gmail.com" class="sosmed-link">
+                    <i class="fa-solid fa-envelope"></i> Email
+                </a>
+                <a href="https://www.instagram.com/pushpasi_/" target="_blank" class="sosmed-link">
+                    <i class="fa-brands fa-instagram"></i> Instagram
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Script ditambahkan class toggle 'putar'
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.getElementById('nav-links').classList.toggle('active');
+            this.classList.toggle('putar');
+        });
+    </script>
+</body>
+</html>

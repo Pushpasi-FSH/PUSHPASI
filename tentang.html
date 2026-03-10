@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tentang Kami - PUSHPASI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        :root { --merah-utama: #800000; --kuning-emas: #DAA520; --putih: #ffffff; --teks-gelap: #2d3436; --latar-abu: #f8f9fa; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { font-family: 'Poppins', sans-serif; background-color: var(--latar-abu); color: var(--teks-gelap); line-height: 1.5; display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; width: 100%; }
+        
+        header { background-color: var(--merah-utama); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 8px rgba(0,0,0,0.15); border-bottom: 3px solid var(--kuning-emas); width: 100%; }
+        .navbar { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; position: relative; }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-nav { height: 35px; border-radius: 4px; }
+        .brand-text { color: var(--kuning-emas); font-weight: 700; font-size: 1.1rem; letter-spacing: 0.5px; }
+        
+        /* Animasi berputar untuk menu toggle */
+        .menu-toggle { display: none; font-size: 1.5rem; color: var(--kuning-emas); cursor: pointer; user-select: none; transition: transform 0.3s ease; }
+        .menu-toggle.putar { transform: rotate(90deg); }
+        
+        nav { display: flex; gap: 5px; }
+        nav a { color: var(--putih); text-decoration: none; font-size: 0.85rem; font-weight: 600; padding: 6px 12px; border-radius: 4px; transition: 0.3s; }
+        nav a:hover, nav a.active { background-color: var(--kuning-emas); color: var(--merah-utama); }
+        
+        .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; flex: 1; width: 100%; }
+        
+        /* FOOTER TIPIS & PROFESIONAL */
+        footer { background-color: var(--merah-utama); color: var(--putih); border-top: 3px solid var(--kuning-emas); margin-top: auto; width: 100%; padding: 15px 20px; font-size: 0.8rem; }
+        .footer-content { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .footer-info p { margin: 0; color: #eee; }
+        .footer-sosmed { display: flex; gap: 15px; }
+        .sosmed-link { color: var(--kuning-emas); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 6px; transition: 0.3s; }
+        .sosmed-link i { font-size: 1.1rem; }
+        .sosmed-link:hover { color: var(--putih); }
+        
+        /* GAYA KARTU KONTEN DIPERKECIL */
+        .card { background: var(--putih); padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border-top: 4px solid var(--merah-utama); margin-bottom: 25px; }
+        .section-title { color: var(--merah-utama); text-align: center; font-size: 1.5rem; margin-bottom: 25px; position: relative; font-weight: 700; }
+        .section-title::after { content: ''; display: block; width: 50px; height: 3px; background: var(--kuning-emas); margin: 8px auto 0; }
+        
+        .teks-profil { text-align: justify; font-size: 0.95rem; margin-bottom: 20px; }
+        .teks-visi { text-align: center; font-size: 1rem; font-style: italic; color: var(--merah-utama); padding: 20px; background-color: #fffaf0; border-radius: 6px; margin-bottom: 25px; border-left: 4px solid var(--kuning-emas); }
+        ul.list-misi { list-style-type: none; }
+        ul.list-misi li { background: var(--latar-abu); margin-bottom: 10px; padding: 12px 15px; border-left: 4px solid var(--kuning-emas); border-radius: 5px; font-weight: 500; font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; } 
+            .navbar { padding: 10px 15px; }
+            .logo-nav { height: 30px; }
+            .brand-text { font-size: 1rem; }
+            nav { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background-color: var(--merah-utama); padding: 0; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+            nav.active { display: flex; } 
+            nav a { padding: 12px 15px; border-radius: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); text-align: left; font-size: 0.9rem; }
+            
+            .container { margin: 15px auto; padding: 0 15px; }
+            .card { padding: 20px 15px; border-radius: 6px; }
+            .section-title { font-size: 1.3rem; margin-bottom: 15px; }
+            .footer-content { flex-direction: column; text-align: center; justify-content: center; }
+            .footer-sosmed { justify-content: center; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <a href="index.html" class="brand">
+                <img src="https://image2url.com/r2/default/images/1772719309542-8ef30b3f-8f0a-4b69-a629-49ca9e29563c.jpg" alt="Logo PUSHPASI" class="logo-nav">
+                <span class="brand-text">PUSHPASI</span>
+            </a>
+            <div class="menu-toggle" id="mobile-menu">&#9776;</div>
+            <nav id="nav-links">
+                <a href="index.html">Beranda</a>
+                <a href="tentang.html" class="active">Tentang Kami</a>
+                <a href="struktural.html">Struktural</a>
+                <a href="kegiatan.html">Kegiatan</a>
+		<a href="opini.html">Ruang Opini</a>
+                <a href="dokumentasi.html">Dokumentasi</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2 class="section-title">Tentang Kami</h2>
+            <p class="teks-profil">Pusat Studi Hukum, Pancasila dan Konstitusi (PUSHPASI) merupakan lembaga riset dan kajian strategis yang bernaung di bawah Fakultas Syariah, Universitas Islam Negeri Kiai Haji Achmad Siddiq (UIN KHAS) Jember. Lahir sebagai respons terhadap dinamika hukum nasional, PUSHPASI berkomitmen menjadi episentrum intelektual dalam mengawal isu-isu ketatanegaraan, demokrasi, dan penguatan nilai-nilai Pancasila di Indonesia.</p>
+            
+            <h3 style="color: var(--merah-utama); text-align: center; margin-top: 30px; font-weight: 700; font-size: 1.2rem;">Visi</h3>
+            <div class="teks-visi">
+                "Menjadi pusat studi unggulan dalam kajian hukum Pancasila dan konstitusi yang berlandaskan pada prinsip-prinsip keadilan, demokrasi, dan kesejahteraan sosial dalam kerangka negara hukum, dengan memberikan kontribusi bagi pengembangan pemahaman hukum yang sesuai dengan nilai-nilai Pancasila di Indonesia."
+            </div>
+
+            <h3 style="color: var(--merah-utama); text-align: center; margin-bottom: 15px; font-weight: 700; font-size: 1.2rem;">Misi</h3>
+            <ul class="list-misi">
+                <li>Mengembangkan Kajian Hukum Pancasila dan konstitusi.</li>
+                <li>Menjadi Sumber Referensi dan Rujukan akademik.</li>
+                <li>Meningkatkan Partisipasi dalam Penelitian dan Publikasi.</li>
+                <li>Pelatihan dan Seminar Membangun Jaringan Kerja Sama.</li>
+                <li>Memperkuat Peran Fakultas Syari'ah UIN Kiai Haji Achmad Siddiq Jember.</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <p>&copy; 2026 PUSHPASI - Pusat Studi Hukum, Pancasila, dan Konstitusi. UIN KHAS Jember.</p>
+            </div>
+            <div class="footer-sosmed">
+                <a href="mailto:pushpasifsuinjember@gmail.com" class="sosmed-link">
+                    <i class="fa-solid fa-envelope"></i> Email
+                </a>
+                <a href="https://www.instagram.com/pushpasi_/" target="_blank" class="sosmed-link">
+                    <i class="fa-brands fa-instagram"></i> Instagram
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.getElementById('nav-links').classList.toggle('active');
+            this.classList.toggle('putar');
+        });
+    </script>
+</body>
+</html>

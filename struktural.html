@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Struktural - PUSHPASI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        :root { --merah-utama: #800000; --kuning-emas: #DAA520; --putih: #ffffff; --teks-gelap: #2d3436; --latar-abu: #f8f9fa; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { font-family: 'Poppins', sans-serif; background-color: var(--latar-abu); color: var(--teks-gelap); line-height: 1.5; display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; width: 100%; }
+        
+        /* NAVBAR */
+        header { background-color: var(--merah-utama); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 8px rgba(0,0,0,0.15); border-bottom: 3px solid var(--kuning-emas); width: 100%; }
+        .navbar { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; position: relative; }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-nav { height: 35px; border-radius: 4px; }
+        .brand-text { color: var(--kuning-emas); font-weight: 700; font-size: 1.1rem; letter-spacing: 0.5px; }
+        
+        /* Animasi berputar untuk menu toggle */
+        .menu-toggle { display: none; font-size: 1.5rem; color: var(--kuning-emas); cursor: pointer; user-select: none; transition: transform 0.3s ease; }
+        .menu-toggle.putar { transform: rotate(90deg); }
+        
+        nav { display: flex; gap: 5px; }
+        nav a { color: var(--putih); text-decoration: none; font-size: 0.85rem; font-weight: 600; padding: 6px 12px; border-radius: 4px; transition: 0.3s; }
+        nav a:hover, nav a.active { background-color: var(--kuning-emas); color: var(--merah-utama); }
+        
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; flex: 1; width: 100%; }
+        
+        /* FOOTER */
+        footer { background-color: var(--merah-utama); color: var(--putih); border-top: 3px solid var(--kuning-emas); margin-top: auto; width: 100%; padding: 15px 20px; font-size: 0.8rem; }
+        .footer-content { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .footer-info p { margin: 0; color: #eee; }
+        .footer-sosmed { display: flex; gap: 15px; }
+        .sosmed-link { color: var(--kuning-emas); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 6px; transition: 0.3s; }
+        .sosmed-link i { font-size: 1.1rem; }
+        .sosmed-link:hover { color: var(--putih); }
+        
+        /* GAYA HALAMAN STRUKTURAL */
+        .card { background: var(--putih); padding: 40px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border-top: 4px solid var(--merah-utama); margin-bottom: 25px; }
+        .section-title { color: var(--merah-utama); text-align: center; font-size: 1.5rem; margin-bottom: 10px; position: relative; font-weight: 700; }
+        .section-title::after { content: ''; display: block; width: 50px; height: 3px; background: var(--kuning-emas); margin: 8px auto 0; }
+        .deskripsi-struktur { text-align: center; color: #555; font-size: 0.95rem; margin-bottom: 40px; }
+        
+        /* PENGELOMPOKAN BIDANG */
+        .divisi-wrapper { margin-bottom: 50px; }
+        .divisi-title { text-align: center; color: var(--merah-utama); font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; padding-bottom: 5px; border-bottom: 2px dashed var(--kuning-emas); display: inline-block; }
+        .pusat-judul { text-align: center; } /* Untuk menengahkan judul divisi */
+
+        /* SUSUNAN KOTAK PENGURUS (Dibuat otomatis ke tengah) */
+        .grid-pengurus { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+        
+        /* KARTU PROFIL PENGURUS */
+        .card-pengurus { background: var(--latar-abu); width: 100%; max-width: 220px; padding: 25px 15px; text-align: center; border-radius: 10px; border: 1px solid #eaeaea; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .card-pengurus:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.08); border-color: var(--kuning-emas); }
+        
+        /* BINGKAI FOTO BUNDAR */
+        .bingkai-foto { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--kuning-emas); margin: 0 auto 15px auto; overflow: hidden; background-color: #e2e8f0; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .bingkai-foto img { width: 100%; height: 100%; object-fit: cover; }
+        .teks-placeholder { font-size: 0.75rem; color: #94a3b8; font-weight: 600; }
+
+        .card-pengurus h4 { margin: 0; color: var(--merah-utama); font-size: 1.05rem; line-height: 1.3; }
+        .card-pengurus p { margin: 5px 0 0 0; color: #64748b; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* RESPONSIVE HP */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; } 
+            .navbar { padding: 10px 15px; }
+            .logo-nav { height: 30px; }
+            .brand-text { font-size: 1rem; }
+            nav { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background-color: var(--merah-utama); padding: 0; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+            nav.active { display: flex; } 
+            nav a { padding: 12px 15px; border-radius: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); text-align: left; font-size: 0.9rem; }
+            
+            .container { margin: 15px auto; padding: 0 15px; }
+            .card { padding: 25px 15px; border-radius: 6px; }
+            .section-title { font-size: 1.3rem; }
+            .divisi-title { font-size: 1.1rem; }
+            
+            /* Di HP, kotak pengurus akan memanjang mengisi layar atau menjadi 2 kolom jika muat */
+            .card-pengurus { max-width: 100%; padding: 20px 15px; }
+            .grid-pengurus { gap: 15px; }
+            
+            .footer-content { flex-direction: column; text-align: center; justify-content: center; }
+            .footer-sosmed { justify-content: center; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <a href="index.html" class="brand">
+                <img src="https://image2url.com/r2/default/images/1772719309542-8ef30b3f-8f0a-4b69-a629-49ca9e29563c.jpg" alt="Logo PUSHPASI" class="logo-nav">
+                <span class="brand-text">PUSHPASI</span>
+            </a>
+            <div class="menu-toggle" id="mobile-menu">&#9776;</div>
+            <nav id="nav-links">
+                <a href="index.html">Beranda</a>
+                <a href="tentang.html">Tentang Kami</a>
+                <a href="struktural.html" class="active">Struktural</a>
+                <a href="kegiatan.html">Kegiatan</a>
+		<a href="opini.html">Ruang Opini</a>
+                <a href="dokumentasi.html">Dokumentasi</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2 class="section-title">Struktural Organisasi</h2>
+            <p class="deskripsi-struktur">Susunan kepengurusan Pusat Studi Hukum, Pancasila, dan Konstitusi (PUSHPASI).</p>
+            
+            <div class="divisi-wrapper">
+                <div class="pusat-judul"><h3 class="divisi-title">Pimpinan Utama</h3></div>
+                <div class="grid-pengurus">
+                    <div class="card-pengurus">
+                        <div class="bingkai-foto">
+                            <img src="https://image2url.com/r2/default/images/1772754239284-cd06a4d3-9388-4d69-81d3-ec1cd333bb89.jpg" alt="Foto Anggota">
+                            </div>
+                        <h4>Dr. Basuki Kurniawan, M.H</h4>
+                        <p>Direktur PUSHPASI</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divisi-wrapper">
+                <div class="pusat-judul"><h3 class="divisi-title">Bidang Penyelenggara dan Pemrograman</h3></div>
+                <div class="grid-pengurus">
+                    <div class="card-pengurus">
+                        <div class="bingkai-foto"><img src="https://image2url.com/r2/default/images/1772758654540-039587b2-1826-4382-be07-46703219d520.png" alt="Foto"></div>
+                        <h4>Hendika Candra Nicolas Firmansyah</h4>
+                        <p>Koordinator/Anggota</p>
+                    </div>
+                    <div class="card-pengurus">
+                        <div class="bingkai-foto"><img src="https://image2url.com/r2/default/images/1772758975158-43984be9-cbde-4064-9280-0d88082b85d5.png" alt="Foto"></div>
+                        <h4>Eka Faizin Hidayat</h4>
+                        <p>Anggota</p>
+                    </div>
+                   <div class="card-pengurus">
+                        <div class="bingkai-foto"><img src="MASUKKAN_LINK_FOTO_ANGGOTA_DISINI.jpg" alt="Foto"></div>
+                        <h4>Artika Chintya Devi</h4>
+                        <p>Anggota</p>
+                    </div>
+                   <div class="card-pengurus">
+                        <div class="bingkai-foto"><img src="https://image2url.com/r2/default/images/1773129184499-dfc36dd7-725c-450a-b2db-619a74a3e8f5.jpeg" alt="Foto"></div>
+                        <h4>Asri Lailatus Sa'adah</h4>
+                        <p>Anggota</p>
+                    </div>
+                   <div class="card-pengurus">
+                        <div class="bingkai-foto"><img src="https://image2url.com/r2/default/images/1772951078557-f247a987-5d5c-44ad-ae25-b8f5da8c1bc0.jpg" alt="Foto"></div>
+                        <h4>Zarir Aniqoh Ramadhani,</h4>
+                        <p>Anggota</p>
+                    </div>
+                   <div class="card-pengurus">
+                        <div class="bingkai-foto"><img src="https://image2url.com/r2/default/images/1772778054349-50682996-bb56-42b7-b137-29b2ed7bf9a7.jpg" alt="Foto"></div>
+                        <h4>Alfiyah Afidah Abdullah</h4>
+                        <p>Anggota</p>
+                    </div>
+                    <div class="card-pengurus">
+                        <div class="bingkai-foto"><img src="https://image2url.com/r2/default/images/1772952448064-82af0778-27b2-4b11-be0f-8c04c600c6fd.png" alt="Foto"></div>
+                        <h4>Muhammad Samsudin</h4>
+                        <p>Anggota</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divisi-wrapper">
+                <div class="pusat-judul"><h3 class="divisi-title">Bidang Hubungan Masyarakat</h3></div>
+                <div class="grid-pengurus">
+                    <div class="card-pengurus">
+                        <div class="bingkai-foto"><img src="https://image2url.com/r2/default/images/1772951242929-2dfa5f43-2dd0-4728-a654-ce58b2933794.jpg" alt="Foto"></div>
+                        <h4>Gilang Gesang Pamungkas, S.H.</h4>
+                        <p>Koordinator/Anggota</p>
+                    </div>
+                   <div class="card-pengurus">
+                        <div class="bingkai-foto"><img src="MASUKKAN_LINK_FOTO_ANGGOTA_DISINI.jpg" alt="Foto"></div>
+                        <h4>Fuad Hasan</h4>
+                        <p>Anggota</p>
+                    </div>
+                   <div class="card-pengurus">
+                        <div class="bingkai-foto"><img src="MASUKKAN_LINK_FOTO_ANGGOTA_DISINI.jpg" alt="Foto"></div>
+                        <h4>M. Ilyas Syahroni</h4>
+                        <p>Anggota</p>
+                    </div>
+                    <div class="card-pengurus">
+                        <div class="bingkai-foto"><img src="https://image2url.com/r2/default/images/1772758216840-439075b0-eb8d-4fed-b9fe-0f5b8e04ece2.jpg" alt="Foto"></div>
+                        <h4>Nadia Putri Zahra</h4>
+                        <p>Anggota</p>
+                    </div>
+                    <div class="card-pengurus">
+                        <div class="bingkai-foto"><img src="https://image2url.com/r2/default/images/1772955115223-05be072a-7de8-4124-9975-d4be76c50809.png" alt="Foto"></div>
+                        <h4> Nadila Sania,</h4>
+                        <p>Anggota</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divisi-wrapper" style="margin-bottom: 0;">
+                <div class="pusat-judul"><h3 class="divisi-title">Bidang Publikasi dan Dokumentasi</h3></div>
+                <div class="grid-pengurus">
+                    <div class="card-pengurus">
+                        <div class="bingkai-foto"><img src="https://image2url.com/r2/default/images/1772951356479-09d1d103-a351-4539-ab76-075988430257.jpg" alt="Foto"></div>
+                        <h4>Ahmad Zaini</h4>
+                        <p>Koordinator/Anggota</p>
+                    </div>
+                   <div class="card-pengurus">
+                        <div class="bingkai-foto"><img src="https://image2url.com/r2/default/images/1772760123569-0fedfcd8-5313-426c-a0aa-5c50a4a88652.png" alt="Foto"></div>
+                        <h4>Moh. Arbuni</h4>
+                        <p>Anggota</p>
+                    </div>
+                    <div class="card-pengurus">
+                        <div class="bingkai-foto"><img src="https://image2url.com/r2/default/images/1772758728457-03995060-116b-4673-83af-21d7d22305b7.png" alt="Foto"></div>
+                        <h4>Isvina Unnai Zahroyah</h4>
+                        <p>Anggota</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <p>&copy; 2026 PUSHPASI - Pusat Studi Hukum, Pancasila, dan Konstitusi. UIN KHAS Jember.</p>
+            </div>
+            <div class="footer-sosmed">
+                <a href="mailto:pushpasifsuinjember@gmail.com" class="sosmed-link">
+                    <i class="fa-solid fa-envelope"></i> Email
+                </a>
+                <a href="https://www.instagram.com/pushpasi_/" target="_blank" class="sosmed-link">
+                    <i class="fa-brands fa-instagram"></i> Instagram
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.getElementById('nav-links').classList.toggle('active');
+            this.classList.toggle('putar');
+        });
+    </script>
+</body>
+</html>
